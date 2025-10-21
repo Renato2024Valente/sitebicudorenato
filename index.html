@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bicudo-2025 — Abertura estilo Fantástico</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg1:#060611; --bg2:#0a0f2e; --brand1:#00e0ff; --brand2:#8a2be2; --brand3:#ffd54a; --white:#eaf6ff; --shine: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.85) 50%, transparent 100%);}
+  *{box-sizing:border-box}
+  body{font-family:Inter, system-ui, Segoe UI, Arial; background: #0b0f1c; color:#eaf6ff; overflow-x:hidden}
+  .hero-wrap{position:relative; min-height: 88vh; overflow:hidden; margin-top:64px}
+  canvas#stars{position:absolute; inset:0; z-index:0; display:block}
+  svg#arcs{position:absolute; inset:0; z-index:1; filter: drop-shadow(0 0 20px rgba(0,224,255,.35))}
+  .beams{position:absolute; inset:-20% -10%; z-index:2; pointer-events:none; mix-blend-mode:screen}
+  .beams::before, .beams::after{ content:""; position:absolute; inset:0; background: conic-gradient(from 210deg at 25% 50%, rgba(0,224,255,.0) 0 15%, rgba(0,224,255,.6) 18%, rgba(138,43,226,.5) 25%, rgba(255,213,74,.45) 32%, rgba(0,224,255,.0) 40% 100%); transform: skewY(-6deg) rotate(-8deg); animation: sweep 6.5s linear infinite; opacity:.55; filter: blur(6px);}
+  .beams::after{ animation-duration: 8.2s; transform: skewY(8deg) rotate(12deg); opacity:.5}
+  @keyframes sweep{to{transform: translateX(10%) skewY(-6deg) rotate(-8deg)}}
+  .center{position:absolute; inset:0; display:grid; place-items:center; z-index:3; text-align:center}
+  .logo{position:relative; line-height:1; letter-spacing:.04em; text-transform:uppercase}
+  .logo .top{ font-weight:900; font-size:min(15vw,140px); background: linear-gradient(90deg, var(--brand1), var(--brand2)); -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter: drop-shadow(0 10px 30px rgba(0,224,255,.25)) drop-shadow(0 0 60px rgba(138,43,226,.25)); text-shadow: 0 1px 0 rgba(255,255,255,.2), 0 8px 20px rgba(0,0,0,.45);
+    animation: popIn 1.2s cubic-bezier(.2,.7,.2,1) both }
+  .logo .top::after{ content:""; position:absolute; inset:-5% -10%; background: var(--shine); transform: translateX(-150%) skewX(-15deg); animation: shine 3.4s 1.3s ease-in-out forwards }
+  @keyframes popIn{0%{opacity:0; transform: translateY(30px) scale(.92)}100%{opacity:1; transform: translateY(0) scale(1)}}
+  @keyframes shine{to{transform: translateX(150%) skewX(-15deg)}}
+  .logo .sub{ margin-top:.2em; font-weight:700; font-size:min(6.5vw,48px); letter-spacing:.18em; color:#dfe9ff; text-shadow: 0 0 20px rgba(255,255,255,.25), 0 0 60px rgba(0,224,255,.2); animation: rise 1.2s .5s ease both }
+  @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
+  .tagline{ margin-top:1.2em; font-size:min(4.2vw,24px); letter-spacing:.08em; color:#bfe9ff; opacity:0; animation:fadeSpin 1.2s 1.6s ease-out forwards }
+  @keyframes fadeSpin{from{opacity:0; transform: rotateX(30deg)} to{opacity:1; transform: rotateX(0)}}
+  .halo{ position:absolute; width:64vmin; height:64vmin; border-radius:50%; z-index:2; background: radial-gradient(closest-side, rgba(0,224,255,.35), rgba(0,224,255,.15) 40%, transparent 65%); filter: blur(10px); animation: pulse 3.5s ease-in-out infinite }
+  @keyframes pulse{50%{transform: scale(1.06); opacity:.9}}
+  .btn-hero{ margin-top: 1.2rem }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top" style="backdrop-filter:saturate(1.2) blur(6px); background:rgba(0,0,0,.45)!important">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-light" href="index.html">Professor: Renato Valente</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active text-light" href="index.html">Início</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light" href="#" role="button" data-bs-toggle="dropdown">Apresentação</a>
+          <ul class="dropdown-menu" style="background:#0e1330">
+            <li><a class="dropdown-item text-light" href="index.html">Bicudo-2025</a></li>
+            <li><a class="dropdown-item text-light" href="galeria.html">Galeria Pública</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light " href="#" role="button" data-bs-toggle="dropdown">Galeria</a>
+          <ul class="dropdown-menu" style="background:#0e1330">
+            <li><a class="dropdown-item text-light" href="galeria.html">Ver Galerias</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-light" href="galeria-robotica.html">Robótica</a></li>
+            <li><a class="dropdown-item text-light" href="galeria-experimentos.html">Experimentos</a></li>
+            <li><a class="dropdown-item text-light" href="galeria-projetos.html">Projetos</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<section class="hero-wrap">
+  <canvas id="stars"></canvas>
+  <svg id="arcs" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0%" stop-color="#00e0ff"/>
+        <stop offset="100%" stop-color="#8a2be2"/>
+      </linearGradient>
+      <linearGradient id="g2" x1="1" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#ffd54a"/>
+        <stop offset="100%" stop-color="#00e0ff"/>
+      </linearGradient>
+    </defs>
+    <g id="ring" opacity="0.55">
+      <path d="M1000,500 A500,500 0 0 1 0,500" fill="none" stroke="url(#g1)" stroke-width="24" stroke-linecap="round"/>
+      <path d="M1000,520 A520,520 0 0 1 0,520" fill="none" stroke="url(#g2)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M1000,540 A540,540 0 0 1 0,540" fill="none" stroke="url(#g1)" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <div class="beams"></div>
+  <div class="center">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="logo" role="img" aria-label="Multiplica 2025">
+      <div class="top">Bicudo-2025</div>
+      <div class="sub">Renato Valente</div>
+      <div class="tagline">Evidências e projetos • Cultura maker • Práticas de Física</div>
+      <a href="galeria.html" class="btn btn-lg btn-outline-light btn-hero">Entrar na Galeria</a>
+    </div>
+  </div>
+</section>
+<footer class="text-center py-4 mt-5" style="color:#a9b3d6; opacity:.85">Professor Renato Valente — PEI Monsenhor Bicudo</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Stars + arcs motion (same as before, simplified)
+const cvs=document.getElementById('stars'); const ctx=cvs.getContext('2d');
+let W,H,stars,trails=0.08; function resize(){ W=cvs.width=cvs.offsetWidth; H=cvs.height=cvs.offsetHeight; const count=Math.floor((W*H)/9000); stars=new Array(count).fill(0).map(()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+0.3,vx:(Math.random()*0.6+0.2)*(Math.random()<.5?-1:1),tw:Math.random()*Math.PI*2})); };
+function loop(){ ctx.fillStyle=`rgba(0,0,0,${trails})`; ctx.fillRect(0,0,W,H); for(const s of stars){ s.tw+=0.05; const a=0.6+Math.sin(s.tw)*0.35; ctx.beginPath(); ctx.fillStyle=`rgba(255,255,255,${a})`; ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill(); s.x+=s.vx; if(s.x<-2) s.x=W+2; if(s.x>W+2) s.x=-2; } requestAnimationFrame(loop);}
+const ring=document.getElementById('ring'); let rot=0; function spin(){ rot+=0.08; ring.style.transform=`rotate(${rot}deg)`; requestAnimationFrame(spin);}
+new ResizeObserver(resize).observe(document.querySelector('.hero-wrap')); loop(); spin();
+</script>
+</body>
+</html>
